@@ -1,15 +1,17 @@
 package main
 
 import (
+	"Ivan-Vorobev/go-musthave-shortener-tpl/internal/config"
 	"Ivan-Vorobev/go-musthave-shortener-tpl/internal/handler"
 	"net/http"
 )
 
 func main() {
-	mux := http.NewServeMux()
-	mux.HandleFunc(`/`, handler.CreateMainHandler())
+	conf := config.LoadConfiguration()
 
-	err := http.ListenAndServe(`:8080`, mux)
+	router := handler.NewRouter(conf)
+
+	err := http.ListenAndServe(conf.ServerAddress, router)
 	if err != nil {
 		panic(err)
 	}
