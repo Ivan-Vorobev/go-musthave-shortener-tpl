@@ -1,18 +1,17 @@
 package main
 
 import (
+	"Ivan-Vorobev/go-musthave-shortener-tpl/internal/config"
 	"Ivan-Vorobev/go-musthave-shortener-tpl/internal/handler"
 	"net/http"
-
-	"github.com/go-chi/chi/v5"
 )
 
 func main() {
-	router := chi.NewRouter()
-	router.Post("/", handler.CreateUrl)
-	router.Get("/{slug}", handler.ReturnUrl)
+	conf := config.LoadConfiguration()
 
-	err := http.ListenAndServe(`:8080`, router)
+	router := handler.NewRouter(conf)
+
+	err := http.ListenAndServe(conf.ServerAddress, router)
 	if err != nil {
 		panic(err)
 	}
